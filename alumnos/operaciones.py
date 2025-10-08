@@ -1,22 +1,40 @@
-from .entrada import leer_entero, leer_nombre, normalizar_nombre_completo
+from .entrada import leer_entero, leer_nombre, normalizar_nombre, ascii_a_mayus
 from .validar import validar_genero, validar_legajo, validar_estado, validar_nota
+from . import datos
 
-def buscar_legajo(LEG, numero_legajo):
-    for i in range(len(LEG)):
-        if LEG[i] == numero_legajo:
-            return i
-    return -1
-
-def leer_opcion_1_2(txt):
-    while True:
-        v = leer_entero(txt)
-        if v == 1 or v == 2:
-            return v
-        print("Opción inválida. Elegí 1 o 2.")
-        
-def cargar_un_alumno(NOM, GEN, LEG, EST, CAL):
+def buscar_legajo(numero_legajo):
     """
-    Recibe las listas actuales y devuelve NUEVAS listas con el alumno agregado.
+    Busca el índice de un legajo en la lista
+    Parámetro: int
+    Retorna: int (índice o -1 si no está).
+    """
+    i = 0
+    posicion = -1
+    while i < len(datos.legajo) and posicion == -1:
+        if datos.legajo[i] == numero_legajo:
+            posicion = i
+        i = i + 1
+    return posicion
+
+def leer_opcion_1_2(texto):
+    """
+    Pide una opción y valida que sea 1 o 2.
+    Parámetro: string.
+    Retorna: int (1 o 2).
+    """
+    v = None
+    valido = False
+    while not valido:
+        v = leer_entero(texto)
+        if v == 1 or v == 2:
+            valido = True
+        else:
+            print("Opción inválida. Elegí 1 o 2.")
+    return v
+        
+def cargar_un_alumno():
+    """
+    Carga  un alumno y agrega sus datos a las listas correspondientes
     """
     print('\n--- CARGAR UN ALUMNO ---')
 
@@ -25,54 +43,55 @@ def cargar_un_alumno(NOM, GEN, LEG, EST, CAL):
         nom = leer_nombre('Apellido, Nombre: ')
         if nom is None:
             print('Nombre inválido (mín. 3 chars).')
-    nom = normalizar_nombre_completo(nom)
+    nom = normalizar_nombre(nom)
 
-    genero = None
-    while genero is None:
-        genero_input = input('Género (F/M/X): ')
-        if len(genero_input) == 0:
-            genero = None
+    gen = None
+    while gen is None:
+        g_in = input('Género (F/M/X): ')
+        if len(g_in) == 0:
+            gen = None
         else:
-            genero = genero_input[0].upper()
-        if not validar_genero(genero):
+            gen = ascii_a_mayus(g_in[0])
+        if not validar_genero(gen):
             print('Género inválido.')
-            genero = None
+            gen = None
 
-    legajo = None
-    while legajo is None:
-        legajo_input = leer_entero('Legajo (6 dígitos): ')
-        if not validar_legajo(legajo_input):
+    leg = None
+    while leg is None:
+        leg_in = leer_entero('Legajo (6 dígitos): ')
+        if not validar_legajo(leg_in):
             print('Legajo inválido.')
         else:
-            if buscar_legajo(LEG, legajo_input) != -1:
+            if buscar_legajo(leg_in) != -1:
                 print('El legajo ya existe.')
             else:
-                legajo = legajo_input
+                leg = leg_in
 
-    estado = None
-    while estado is None:
-        estado_input = leer_entero('Estado (1=activo, 0=inactivo): ')
-        if not validar_estado(estado_input):
+    est = None
+    while est is None:
+        e_in = leer_entero('Estado (1=activo, 0=inactivo): ')
+        if not validar_estado(e_in):
             print('Estado inválido.')
         else:
-            estado = estado_input
+            est = e_in
 
     materias = 5
     fila = []
-    for j in range(materias):
+    j = 0
+    while j < materias:
         n = None
         while n is None:
-            n = leer_entero('Nota materia ' + str(j+1) + ' (1..10): ')
+            n = leer_entero('Nota materia ' + str(j + 1) + ' (1..10): ')
             if not validar_nota(n):
                 print('Nota inválida.')
                 n = None
         fila = fila + [n]
+        j = j + 1
 
-    NOM2 = NOM + [nom]
-    GEN2 = GEN + [genero]
-    LEG2 = LEG + [legajo]
-    EST2 = EST + [estado]
-    CAL2 = CAL + [fila]
+    datos.nombre += [nom]
+    datos.genero += [gen]
+    datos.legajo += [leg]
+    datos.estado += [est]
+    datos.calificaciones += [fila]
 
     print('---Alumno cargado.---')
-    return NOM2, GEN2, LEG2, EST2, CAL2

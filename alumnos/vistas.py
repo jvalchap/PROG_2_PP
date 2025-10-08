@@ -1,30 +1,32 @@
-def mostrar_un_alumno(i, NOM, GEN, LEG, CAL):
+from . import datos
+
+def mostrar_un_alumno(i):
+    """
+    Muestra los datos completos de un alumno
+    Parámetro: índice del alumno a mostrar
+    """
     print()
-    print("Legajo:", LEG[i])
-    print("Género:", GEN[i])
-    print("Apellido, Nombre:", NOM[i])
+    print("Legajo:", datos.legajo[i])
+    print("Género:", datos.genero[i])
+    print("Apellido, Nombre:", datos.nombre[i])
     print("Notas:", end="")
-    for j in range(len(CAL[i])):
+    for j in range(len(datos.calificaciones[i])):
         if j > 0:
             print(" ", end="")
-        print(CAL[i][j], end="")
+        print(datos.calificaciones[i][j], end="")
     print() 
     
-def recorrer_todos_activos(NOM, GEN, LEG, EST, CAL):
+def recorrer_todos_activos():
+    """
+    Recorre toda la lista de alumnos y muestra solo los activos
+    """    
     alguno = False
-    for i in range(len(LEG)):
-        if EST[i] == 1:
-            mostrar_un_alumno(i, NOM, GEN, LEG, CAL)
+    i = 0
+    while i < len(datos.legajo):
+        if datos.estado[i] == 1:
+            mostrar_un_alumno(i)
             alguno = True
+        i = i + 1
     if not alguno:
         print("No hay alumnos activos.")
     
-def mostrar_por_indices(indices, EST, NOM, GEN, LEG, CAL):
-    hay = False
-    for k in range(len(indices)):
-        i = indices[k]
-        if EST[i] == 1:
-            mostrar_un_alumno(i, NOM, GEN, LEG, CAL)
-            hay = True
-    if not hay:
-        print('No hay alumnos activos para mostrar.')

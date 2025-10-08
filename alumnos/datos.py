@@ -1,8 +1,8 @@
-nombre = []
-genero = []
-legajo = []
-estado = []
-calificaciones = []
+# nombre = []
+# genero = []
+# legajo = []
+# estado = []
+# calificaciones = []
 
 nombre = [
     "Gómez, Ana","Perez, Juan","Rodriguez, Sofía","López, Mateo","Martínez, Lucía",

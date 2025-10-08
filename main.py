@@ -1,16 +1,6 @@
-from alumnos import (
-    nombre, genero, legajo, estado, calificaciones,
-    carga_alumno, mostrar_alumnos_activos, ordenar_promedios,
-    materias_de_mayor_promedio, buscar_alumno_legajo, conteo_notas_materia
-)
+from alumnos import carga_alumno, ordenar_promedios,materias_de_mayor_promedio, buscar_alumno_legajo, conteo_notas_materia, mostrar_alumnos_activos
 
 def menu():
-    NOM = nombre
-    GEN = genero
-    LEG = legajo
-    EST = estado
-    CAL = calificaciones
-
     while True:
         print('------------MENU DE SELECCIÓN------------')
         print('1- Cargar un alumno')
@@ -26,22 +16,22 @@ def menu():
 
         match opcion:
             case "1":
-                NOM, GEN, LEG, EST, CAL = carga_alumno(NOM, GEN, LEG, EST, CAL)
+                carga_alumno()
                 print()
             case "2":
-                mostrar_alumnos_activos(NOM, GEN, LEG, EST, CAL)
+                mostrar_alumnos_activos()
                 print()
             case "3":
-                ordenar_promedios(NOM, GEN, LEG, EST, CAL)
+                ordenar_promedios()
                 print()
             case "4":
-                materias_de_mayor_promedio(CAL, NOM, GEN, LEG, EST)
+                materias_de_mayor_promedio()
                 print()
             case "5":
-                buscar_alumno_legajo(NOM, GEN, LEG, EST, CAL)
+                buscar_alumno_legajo()
                 print()
             case "6":
-                conteo_notas_materia(CAL, NOM, GEN, LEG, EST)
+                conteo_notas_materia()
                 print()
             case "7":
                 print('------------FIN DEL PROGRAMA------------')
